@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LGAA.ai - Coming Soon | Pre-Launch Offer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        void: '#0A0A0F',
+                        cosmic: '#1A1A2E',
+                        neural: '#00D4AA',
+                        'neural-glow': '#00F5C4',
+                        'soft-white': '#E8E8EC',
+                        'muted-gray': '#8B8B9E',
+                        'deep-purple': '#7B2D8E',
+                        'pro-purple': '#B388FF',
+                        'ultra-orange': '#FFAB40',
+                    },
+                    fontFamily: {
+                        display: ['Space Grotesk', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #0A0A0F; color: #E8E8EC; font-family: 'Inter', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0A0A0F; }
+        ::-webkit-scrollbar-thumb { background: rgba(0, 212, 170, 0.3); border-radius: 3px; }
+        .neural-grid { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: 0.06; background-image: linear-gradient(rgba(0, 212, 170, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 212, 170, 0.1) 1px, transparent 1px); background-size: 60px 60px; }
+        .glow-text { text-shadow: 0 0 30px rgba(0, 212, 170, 0.4), 0 0 60px rgba(0, 212, 170, 0.2); }
+        .btn-primary { background: linear-gradient(135deg, #00D4AA, #00A884); color: #0A0A0F; font-weight: 600; padding: 14px 32px; border-radius: 12px; border: none; cursor: pointer; transition: all 0.3s ease; font-size: 1rem; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(0, 212, 170, 0.4); }
+        .btn-pro { background: linear-gradient(135deg, #B388FF, #7B2D8E); color: #0A0A0F; font-weight: 600; padding: 14px 32px; border-radius: 12px; border: none; cursor: pointer; transition: all 0.3s ease; }
+        .btn-pro:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(179, 136, 255, 0.4); }
+        .countdown-box { background: rgba(0, 212, 170, 0.08); border: 1px solid rgba(0, 212, 170, 0.2); border-radius: 12px; padding: 16px; text-align: center; min-width: 80px; }
+        .countdown-number { font-family: 'Space Grotesk', sans-serif; font-size: 2.5rem; font-weight: 700; color: #00D4AA; }
+        .countdown-label { font-size: 0.75rem; color: #8B8B9E; text-transform: uppercase; letter-spacing: 1px; }
+        .feature-card { background: linear-gradient(135deg, rgba(26, 26, 46, 0.6), rgba(10, 10, 15, 0.8)); border: 1px solid rgba(0, 212, 170, 0.08); border-radius: 20px; padding: 32px; transition: all 0.4s ease; }
+        .feature-card:hover { border-color: rgba(0, 212, 170, 0.2); transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3); }
+        .pricing-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); background: linear-gradient(135deg, rgba(26, 26, 46, 0.6), rgba(10, 10, 15, 0.8)); border-radius: 24px; border: 1px solid rgba(0, 212, 170, 0.1); position: relative; }
+        .pricing-card:hover { transform: translateY(-8px); border-color: rgba(0, 212, 170, 0.2); }
+        .pricing-card.featured { border: 2px solid #B388FF; transform: scale(1.03); }
+        .pricing-card.featured::before { content: 'PRE-LAUNCH OFFER'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #B388FF, #7B2D8E); color: #fff; padding: 4px 16px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; }
+        .progress-bar { height: 8px; background: rgba(0, 212, 170, 0.1); border-radius: 4px; overflow: hidden; }
+        .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #00D4AA, #B388FF); border-radius: 4px; transition: width 1s ease; }
+        .testimonial-card { background: rgba(26, 26, 46, 0.4); border: 1px solid rgba(0, 212, 170, 0.08); border-radius: 16px; padding: 24px; }
+        .pulse-dot { width: 8px; height: 8px; background: #00D4AA; border-radius: 50%; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        .scroll-reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
+        .strike { text-decoration: line-through; color: #8B8B9E; opacity: 0.6; }
+        .badge-hot { background: linear-gradient(135deg, #FFAB40, #FF6D00); color: #0A0A0F; font-weight: 700; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; }
+        @media (max-width: 768px) { .countdown-number { font-size: 1.8rem; } }
+    </style>
+</head>
+<body>
+    <div class="neural-grid"></div>
+
+    <!-- Navigation -->
+    <nav class="px-6 py-4" style="position: relative; z-index: 2;">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <svg width="36" height="36" viewBox="0 0 100 100">
+                    <defs><linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#00D4AA"/><stop offset="100%" style="stop-color:#7B2D8E"/></linearGradient></defs>
+                    <circle cx="20" cy="50" r="5" fill="url(#logoGrad)"/><circle cx="50" cy="20" r="5" fill="url(#logoGrad)"/><circle cx="50" cy="80" r="5" fill="url(#logoGrad)"/><circle cx="80" cy="50" r="5" fill="url(#logoGrad)"/>
+                    <line x1="20" y1="50" x2="50" y2="20" stroke="url(#logoGrad)" stroke-width="1.5" opacity="0.5"/>
+                    <line x1="20" y1="50" x2="50" y2="80" stroke="url(#logoGrad)" stroke-width="1.5" opacity="0.5"/>
+                    <line x1="50" y1="20" x2="80" y2="50" stroke="url(#logoGrad)" stroke-width="1.5" opacity="0.5"/>
+                    <line x1="50" y1="80" x2="80" y2="50" stroke="url(#logoGrad)" stroke-width="1.5" opacity="0.5"/>
+                </svg>
+                <span class="font-display text-xl font-bold tracking-wider">LGAA<span class="text-neural">.ai</span></span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="pulse-dot mr-2"></span>
+                <span class="text-neural text-sm font-medium">Launching Soon</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center px-6 pt-16" style="z-index: 2;">
+        <div class="max-w-5xl mx-auto text-center">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-ultra-orange/30 bg-ultra-orange/5 mb-8">
+                <span class="badge-hot">LIMITED TIME</span>
+                <span class="text-ultra-orange text-sm font-medium">Pre-Launch Offer - 53% OFF</span>
+            </div>
+
+            <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight">
+                <span class="block text-soft-white">The Future of</span>
+                <span class="block glow-text text-neural">Open Intelligence</span>
+            </h1>
+            <p class="text-muted-gray text-lg md:text-xl max-w-2xl mx-auto mb-8 leading-relaxed">
+                LGAA.ai combines the world's most powerful AI models for coding, reasoning, and creativity. 
+                <span class="text-neural font-semibold">Be among the first 200 founders</span> and lock in lifetime pricing.
+            </p>
+
+            <!-- Countdown -->
+            <div class="flex items-center justify-center gap-3 mb-12">
+                <div class="countdown-box">
+                    <div class="countdown-number" id="days">07</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                <div class="countdown-box">
+                    <div class="countdown-number" id="hours">14</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                <div class="countdown-box">
+                    <div class="countdown-number" id="minutes">32</div>
+                    <div class="countdown-label">Minutes</div>
+                </div>
+                <div class="countdown-box">
+                    <div class="countdown-number" id="seconds">45</div>
+                    <div class="countdown-label">Seconds</div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                <a href="#pricing" class="btn-pro text-lg px-10 py-4">Secure My Spot - $9/mo</a>
+                <a href="#demo" class="btn-primary text-lg px-10 py-4">Watch Demo</a>
+            </div>
+
+            <!-- Social Proof -->
+            <div class="flex items-center justify-center gap-4 mb-8">
+                <div class="flex -space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-neural to-deep-purple border-2 border-void flex items-center justify-center text-xs font-bold">A</div>
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pro-purple to-deep-purple border-2 border-void flex items-center justify-center text-xs font-bold">M</div>
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-ultra-orange to-orange-600 border-2 border-void flex items-center justify-center text-xs font-bold">S</div>
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-neural to-cosmic border-2 border-void flex items-center justify-center text-xs font-bold">+</div>
+                </div>
+                <p class="text-muted-gray text-sm"><span class="text-soft-white font-semibold">147 developers</span> already reserved their spot</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="relative py-24 px-6" style="z-index: 2;">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Why Developers Choose <span class="text-neural">LGAA.ai</span></h2>
+                <p class="text-muted-gray text-lg">Built for serious developers who demand the best</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="feature-card scroll-reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-neural/20 to-neural-glow/20 flex items-center justify-center mb-6">
+                        <span class="text-2xl">&#x1F9E0;</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">LGAA Core</h3>
+                    <p class="text-muted-gray text-sm mb-4">Your personal AI assistant. Powerful, fast, and completely <span class="text-neural font-semibold">free</span> for all users.</p>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center gap-2 text-soft-white"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>General conversations</li>
+                        <li class="flex items-center gap-2 text-soft-white"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Code assistance</li>
+                        <li class="flex items-center gap-2 text-soft-white"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>200K context</li>
+                    </ul>
+                </div>
+                <div class="feature-card scroll-reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pro-purple/20 to-deep-purple/20 flex items-center justify-center mb-6">
+                        <span class="text-2xl">&#x1F3C6;</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3 text-pro-purple">LGAA Engine</h3>
+                    <p class="text-muted-gray text-sm mb-4">SOTA coding, multimodal, agent swarm. The world's most powerful AI engine for developers.</p>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center gap-2 text-soft-white"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B388FF" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span class="text-pro-purple font-semibold">SOTA Coding</span></li>
+                        <li class="flex items-center gap-2 text-soft-white"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B388FF" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Text + Image + Video</li>
+                        <li class="flex items-center gap-2 text-soft-white"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B388FF" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>256K context</li>
+                    </ul>
+                </div>
+                <div class="feature-card scroll-reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-ultra-orange/20 to-orange-600/20 flex items-center justify-center mb-6">
+                        <span class="text-2xl">&#x1F680;</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3 text-ultra-orange">LGAA Ultra Engine</h3>
+                    <p class="text-muted-gray text-sm mb-4">Maximum reasoning power for enterprise. Custom training and on-premise deployment.</p>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center gap-2 text-soft-white"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFAB40" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Everything in Pro</li>
+                        <li class="flex items-center gap-2 text-soft-white"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFAB40" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Custom model training</li>
+                        <li class="flex items-center gap-2 text-soft-white"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFAB40" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>On-premise deployment</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="relative py-24 px-6" style="z-index: 2;">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16 scroll-reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-ultra-orange/30 bg-ultra-orange/5 mb-6">
+                    <span class="badge-hot">PRE-LAUNCH ONLY</span>
+                </div>
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Lock In Your <span class="text-neural">Founder Pricing</span></h2>
+                <p class="text-muted-gray text-lg">First 200 founders get lifetime discount. Price increases to $19/mo after launch.</p>
+            </div>
+
+            <!-- Scarcity Bar -->
+            <div class="max-w-lg mx-auto mb-12 scroll-reveal">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-sm text-muted-gray">Spots Reserved</span>
+                    <span class="text-sm text-neural font-semibold">147 / 200</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-bar-fill" style="width: 73.5%"></div>
+                </div>
+                <p class="text-center text-muted-gray text-sm mt-3">Only <span class="text-ultra-orange font-bold">53 spots</span> remaining at founder pricing</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Free Tier -->
+                <div class="pricing-card p-8 scroll-reveal">
+                    <div class="mb-6">
+                        <h3 class="font-display text-2xl font-bold mb-2 text-soft-white">Free</h3>
+                        <p class="text-muted-gray text-sm">Perfect for getting started</p>
+                    </div>
+                    <div class="mb-8"><span class="font-display text-5xl font-bold text-neural">$0</span><span class="text-muted-gray">/month</span></div>
+                    <div class="mb-6 p-3 bg-neural/5 rounded-lg border border-neural/10">
+                        <p class="text-neural text-sm font-semibold">&#x1F9E0; LGAA Core</p>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-soft-white"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>100 messages/day</li>
+                        <li class="flex items-center gap-3 text-soft-white"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>LGAA Core (general + coding)</li>
+                        <li class="flex items-center gap-3 text-soft-white"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Web search</li>
+                        <li class="flex items-center gap-3 text-soft-white"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Standard speed</li>
+                    </ul>
+                    <button class="btn-secondary w-full block text-center py-3" onclick="showToast('Free tier available at launch!', 'success')">Get Notified at Launch</button>
+                </div>
+
+                <!-- Pro Tier - Featured -->
+                <div class="pricing-card featured p-8 scroll-reveal">
+                    <div class="mb-6">
+                        <h3 class="font-display text-2xl font-bold mb-2 text-soft-white">Pro</h3>
+                        <p class="text-muted-gray text-sm">For serious developers</p>
+                    </div>
+                    <div class="mb-4">
+                        <span class="strike text-2xl font-bold text-muted-gray mr-2">$19</span>
+                        <span class="font-display text-5xl font-bold text-pro-purple">$9</span>
+                        <span class="text-muted-gray">/month</span>
+                    </div>
+                    <div class="mb-2 p-2 bg-pro-purple/5 rounded-lg border border-pro-purple/10">
+                        <p class="text-pro-purple text-xs font-semibold">&#x1F525; Founder Pricing - Save $120/year</p>
+                    </div>
+                    <div class="mb-6 p-3 bg-pro-purple/5 rounded-lg border border-pro-purple/10">
+                        <p class="text-pro-purple text-sm font-semibold">&#x1F3C6; LGAA Engine</p>
+                        <p class="text-muted-gray text-xs mt-1">SOTA Coding + Multimodal + Agent</p>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-soft-white"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B388FF" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span class="text-pro-purple font-semibold">Unlimited messages</span></li>
+                        <li class="flex items-center gap-3 text-soft-white"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B388FF" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span class="text-pro-purple font-semibold">LGAA Engine</span></li>
+                        <li class="flex items-center gap-3 text-soft-white"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B388FF" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>SOTA Coding (best in world)</li>
+                        <li class="flex items-center gap-3 text-soft-white"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B388FF" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Text + Image + Video</li>
+                        <li class="flex items-center gap-3 text-soft-white"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B388FF" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Agent Swarm (multi-task)</li>
+                        <li class="flex items-center gap-3 text-soft-white"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B388FF" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>256K context window</li>
+                        <li class="flex items-center gap-3 text-soft-white"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B388FF" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Priority speed (2x faster)</li>
+                        <li class="flex items-center gap-3 text-soft-white"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B388FF" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Priority support</li>
+                    </ul>
+                    <button class="btn-pro w-full block text-center py-4 text-lg" onclick="reserveSpot()">Reserve My Spot - $9/mo</button>
+                    <p class="text-center text-muted-gray text-xs mt-3">Cancel anytime. 30-day money-back guarantee.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="relative py-24 px-6" style="z-index: 2;">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">What Early Users <span class="text-neural">Say</span></h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="testimonial-card scroll-reveal">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-neural to-deep-purple flex items-center justify-center text-sm font-bold">A</div>
+                        <div>
+                            <div class="text-soft-white font-medium text-sm">Ahmed K.</div>
+                            <div class="text-muted-gray text-xs">Full-Stack Developer</div>
+                        </div>
+                    </div>
+                    <p class="text-muted-gray text-sm leading-relaxed">"I tested the beta and LGAA Engine is honestly better than ChatGPT for coding. The code quality is insane. Already reserved my founder spot."</p>
+                    <div class="flex gap-1 mt-3">
+                        <span class="text-ultra-orange">&#x2B50;</span><span class="text-ultra-orange">&#x2B50;</span><span class="text-ultra-orange">&#x2B50;</span><span class="text-ultra-orange">&#x2B50;</span><span class="text-ultra-orange">&#x2B50;</span>
+                    </div>
+                </div>
+                <div class="testimonial-card scroll-reveal">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pro-purple to-deep-purple flex items-center justify-center text-sm font-bold">M</div>
+                        <div>
+                            <div class="text-soft-white font-medium text-sm">Maria S.</div>
+                            <div class="text-muted-gray text-xs">AI Engineer</div>
+                        </div>
+                    </div>
+                    <p class="text-muted-gray text-sm leading-relaxed">"The agent swarm feature saved me hours of work. I described my API architecture and it generated the entire backend in minutes. Worth every penny."</p>
+                    <div class="flex gap-1 mt-3">
+                        <span class="text-ultra-orange">&#x2B50;</span><span class="text-ultra-orange">&#x2B50;</span><span class="text-ultra-orange">&#x2B50;</span><span class="text-ultra-orange">&#x2B50;</span><span class="text-ultra-orange">&#x2B50;</span>
+                    </div>
+                </div>
+                <div class="testimonial-card scroll-reveal">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-ultra-orange to-orange-600 flex items-center justify-center text-sm font-bold">J</div>
+                        <div>
+                            <div class="text-soft-white font-medium text-sm">James L.</div>
+                            <div class="text-muted-gray text-xs">Startup Founder</div>
+                        </div>
+                    </div>
+                    <p class="text-muted-gray text-sm leading-relaxed">"$9 for unlimited access to an AI that codes better than my senior dev? I reserved 3 spots for my team. This is a no-brainer."</p>
+                    <div class="flex gap-1 mt-3">
+                        <span class="text-ultra-orange">&#x2B50;</span><span class="text-ultra-orange">&#x2B50;</span><span class="text-ultra-orange">&#x2B50;</span><span class="text-ultra-orange">&#x2B50;</span><span class="text-ultra-orange">&#x2B50;</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="relative py-24 px-6" style="z-index: 2;">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Frequently Asked <span class="text-neural">Questions</span></h2>
+            </div>
+            <div class="space-y-4">
+                <div class="feature-card scroll-reveal" style="padding: 24px;">
+                    <h3 class="font-display text-lg font-bold mb-2 text-soft-white">When will LGAA.ai launch?</h3>
+                    <p class="text-muted-gray text-sm">We're launching in <span class="text-neural font-semibold">7 days</span>. Founders who reserve their spot now will get early access 48 hours before public launch.</p>
+                </div>
+                <div class="feature-card scroll-reveal" style="padding: 24px;">
+                    <h3 class="font-display text-lg font-bold mb-2 text-soft-white">What happens after I reserve?</h3>
+                    <p class="text-muted-gray text-sm">You'll receive an email with your founder code. When we launch, enter the code and your $9/mo pricing is locked in <span class="text-neural font-semibold">forever</span> — even when we raise prices to $19/mo.</p>
+                </div>
+                <div class="feature-card scroll-reveal" style="padding: 24px;">
+                    <h3 class="font-display text-lg font-bold mb-2 text-soft-white">Is the $9/mo price really lifetime?</h3>
+                    <p class="text-muted-gray text-sm">Yes! As long as you keep your subscription active, you'll pay $9/mo forever. New users after launch will pay $19/mo. This is our way of thanking early supporters.</p>
+                </div>
+                <div class="feature-card scroll-reveal" style="padding: 24px;">
+                    <h3 class="font-display text-lg font-bold mb-2 text-soft-white">Can I cancel anytime?</h3>
+                    <p class="text-muted-gray text-sm">Absolutely. No contracts, no hidden fees. Cancel with one click. Plus, we offer a <span class="text-neural font-semibold">30-day money-back guarantee</span> — if you're not satisfied, full refund no questions asked.</p>
+                </div>
+                <div class="feature-card scroll-reveal" style="padding: 24px;">
+                    <h3 class="font-display text-lg font-bold mb-2 text-soft-white">What AI model powers LGAA Engine?</h3>
+                    <p class="text-muted-gray text-sm">LGAA Engine uses our proprietary architecture optimized for coding. We combine multiple state-of-the-art models to deliver the best coding assistant in the world — <span class="text-neural font-semibold">you won't find better code generation anywhere</span>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="relative py-24 px-6" style="z-index: 2;">
+        <div class="max-w-4xl mx-auto text-center scroll-reveal">
+            <div class="gradient-border p-1 rounded-3xl" style="background: linear-gradient(135deg, #00D4AA, #7B2D8E); border-radius: 24px; padding: 1px;">
+                <div class="bg-gradient-to-br from-cosmic to-void rounded-3xl p-12 md:p-16">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">Don't Miss the <span class="text-neural">Founder Pricing</span></h2>
+                    <p class="text-muted-gray text-lg mb-8 max-w-2xl mx-auto">Lock in $9/mo forever. After launch, new users pay $19/mo. Only <span class="text-ultra-orange font-bold">53 spots</span> remaining.</p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+                        <button class="btn-pro text-lg px-12 py-5" onclick="reserveSpot()">Reserve My Spot Now</button>
+                    </div>
+                    <div class="flex items-center justify-center gap-6 text-sm text-muted-gray">
+                        <span class="flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>30-Day Money Back</span>
+                        <span class="flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Cancel Anytime</span>
+                        <span class="flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Lifetime Price Lock</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative py-16 px-6 border-t border-neural/10" style="z-index: 2;">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <svg width="32" height="32" viewBox="0 0 100 100"><defs><linearGradient id="footerLogo" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#00D4AA"/><stop offset="100%" style="stop-color:#7B2D8E"/></linearGradient></defs><circle cx="20" cy="50" r="4.5" fill="url(#footerLogo)"/><circle cx="50" cy="20" r="4.5" fill="url(#footerLogo)"/><circle cx="50" cy="80" r="4.5" fill="url(#footerLogo)"/><circle cx="80" cy="50" r="4.5" fill="url(#footerLogo)"/><line x1="20" y1="50" x2="50" y2="20" stroke="url(#footerLogo)" stroke-width="1.2" opacity="0.5"/><line x1="20" y1="50" x2="50" y2="80" stroke="url(#footerLogo)" stroke-width="1.2" opacity="0.5"/><line x1="50" y1="20" x2="80" y2="50" stroke="url(#footerLogo)" stroke-width="1.2" opacity="0.5"/><line x1="50" y1="80" x2="80" y2="50" stroke="url(#footerLogo)" stroke-width="1.2" opacity="0.5"/></svg>
+                        <span class="font-display text-lg font-bold">LGAA<span class="text-neural">.ai</span></span>
+                    </div>
+                    <p class="text-muted-gray text-sm leading-relaxed">Linguistic Generative Advanced Architecture. The next generation of open artificial intelligence.</p>
+                </div>
+                <div><h4 class="font-semibold text-soft-white mb-4">Product</h4><ul class="space-y-3"><li><a href="#" class="text-muted-gray hover:text-neural transition-colors text-sm">Features</a></li><li><a href="#" class="text-muted-gray hover:text-neural transition-colors text-sm">Pricing</a></li><li><a href="#" class="text-muted-gray hover:text-neural transition-colors text-sm">API</a></li></ul></div>
+                <div><h4 class="font-semibold text-soft-white mb-4">Company</h4><ul class="space-y-3"><li><a href="#" class="text-muted-gray hover:text-neural transition-colors text-sm">About</a></li><li><a href="#" class="text-muted-gray hover:text-neural transition-colors text-sm">Blog</a></li><li><a href="#" class="text-muted-gray hover:text-neural transition-colors text-sm">Contact</a></li></ul></div>
+                <div><h4 class="font-semibold text-soft-white mb-4">Legal</h4><ul class="space-y-3"><li><a href="#" class="text-muted-gray hover:text-neural transition-colors text-sm">Privacy Policy</a></li><li><a href="#" class="text-muted-gray hover:text-neural transition-colors text-sm">Terms of Service</a></li></ul></div>
+            </div>
+            <div class="pt-8 border-t border-neural/10 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-muted-gray text-sm">2026 LGAA.ai. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Reservation Modal -->
+    <div id="reservationModal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 480px;">
+            <button onclick="closeReservationModal()" style="position: absolute; top: 14px; right: 14px; background: none; border: none; color: #8B8B9E; cursor: pointer; font-size: 1.3rem;">&times;</button>
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-pro-purple to-deep-purple flex items-center justify-center mx-auto mb-4">
+                    <span class="text-2xl">&#x1F3C6;</span>
+                </div>
+                <h2 class="font-display text-2xl font-bold">Reserve Your Founder Spot</h2>
+                <p class="text-muted-gray text-sm mt-2">Lock in $9/mo forever. Only 53 spots left.</p>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="text-soft-white text-sm font-medium mb-1 block">Full Name</label>
+                    <input type="text" id="resName" class="input-field" placeholder="John Doe">
+                </div>
+                <div>
+                    <label class="text-soft-white text-sm font-medium mb-1 block">Email</label>
+                    <input type="email" id="resEmail" class="input-field" placeholder="john@example.com">
+                </div>
+                <div>
+                    <label class="text-soft-white text-sm font-medium mb-1 block">How did you hear about us?</label>
+                    <select id="resSource" class="input-field" style="background: rgba(26, 26, 46, 0.4);">
+                        <option value="">Select...</option>
+                        <option value="twitter">Twitter/X</option>
+                        <option value="reddit">Reddit</option>
+                        <option value="friend">Friend/Colleague</option>
+                        <option value="search">Search Engine</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="p-4 bg-neural/5 rounded-lg border border-neural/10">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-soft-white text-sm">Founder Plan</span>
+                        <span class="text-pro-purple font-bold">$9/mo</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs text-muted-gray">
+                        <span>Regular price</span>
+                        <span class="strike">$19/mo</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs text-neural mt-1">
+                        <span>You save</span>
+                        <span class="font-bold">$120/year</span>
+                    </div>
+                </div>
+                <button class="btn-pro w-full py-3 text-lg" onclick="completeReservation()">Complete Reservation</button>
+                <p class="text-center text-muted-gray text-xs">No payment required now. You'll be notified when we launch.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer"></div>
+
+    <script>
+        // Countdown Timer
+        function updateCountdown() {
+            const launchDate = new Date();
+            launchDate.setDate(launchDate.getDate() + 7);
+            
+            const now = new Date();
+            const diff = launchDate - now;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Modal Functions
+        function reserveSpot() {
+            document.getElementById('reservationModal').classList.add('show');
+        }
+
+        function closeReservationModal() {
+            document.getElementById('reservationModal').classList.remove('show');
+        }
+
+        function completeReservation() {
+            const name = document.getElementById('resName').value;
+            const email = document.getElementById('resEmail').value;
+            
+            if (!name || !email) {
+                showToast('Please fill in all fields', 'error');
+                return;
+            }
+            
+            // Here you would send to your backend/email service
+            showToast('Reservation confirmed! Check your email.', 'success');
+            closeReservationModal();
+            
+            // Update spot counter
+            const currentSpots = 147;
+            document.querySelector('.progress-bar-fill').style.width = ((currentSpots + 1) / 200 * 100) + '%';
+        }
+
+        // Toast
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.style.cssText = 'position: fixed; bottom: 20px; right: 20px; background: rgba(19, 19, 31, 0.98); border: 1px solid rgba(0, 212, 170, 0.25); border-radius: 12px; padding: 14px 20px; z-index: 1000; animation: toastIn 0.3s ease-out; display: flex; align-items: center; gap: 10px; font-size: 0.9rem; box-shadow: 0 10px 40px rgba(0,0,0,0.4);';
+            const colors = { success: '#00D4AA', warning: '#FFAB40', error: '#FF5252' };
+            toast.innerHTML = '<span style="color: ' + colors[type] + ';">' + message + '</span>';
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+        }
+
+        // Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
